@@ -12,94 +12,103 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.playlistmaker.R
-import com.example.playlistmaker.core.ui.theme.ysDisplayFamily
+import com.example.playlistmaker.core.ui.theme.PlaylistMakerTheme
 import com.example.playlistmaker.settings.ui.components.SettingItem
 import com.example.playlistmaker.settings.ui.components.SettingSwitch
 
 @Composable
-fun SettingsScreen(modifier: Modifier = Modifier) {
-    var checkedTheme by rememberSaveable { mutableStateOf(false) }
-    val scheme = MaterialTheme.colorScheme
-
-    Column(
-        modifier = modifier
+fun SettingsScreen(
+    modifier: Modifier = Modifier, isDarkTheme: Boolean,
+    onBackClick: () -> Unit,
+    onChangeTheme: (Boolean) -> Unit,
+    onShareClick: () -> Unit,
+    onSupportClick: () -> Unit,
+    onUserAgreementClick: () -> Unit
+) {
+    Scaffold(
+        modifier = Modifier
             .fillMaxSize()
-            .background(scheme.background)
-            .padding(top = 16.dp)
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Start
+            .background(MaterialTheme.colorScheme.background)
+    ) { paddingValues ->
+        Column(
+            modifier = modifier
+                .padding(paddingValues)
+                .fillMaxSize()
         ) {
-            IconButton(
-                onClick = {
-
-                },
-                colors = IconButtonDefaults.iconButtonColors(
-                    containerColor = Color.Transparent,
-                    contentColor = Color.Black
-                )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Start
             ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_settings_back_arrow),
-                    contentDescription = ""
+                IconButton(
+                    onClick = onBackClick,
+                    colors = IconButtonDefaults.iconButtonColors(
+                        containerColor = Color.Transparent,
+                        contentColor = Color.Black
+                    )
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_settings_back_arrow),
+                        contentDescription = "",
+                        tint = MaterialTheme.colorScheme.onBackground
+                    )
+                }
+                Spacer(modifier = Modifier.width(16.dp))
+                Text(
+                    text = stringResource(id = R.string.settings_name_page),
+                    color = MaterialTheme.colorScheme.onBackground,
+                    style = MaterialTheme.typography.titleLarge
                 )
             }
-            Spacer(modifier = Modifier.width(16.dp))
-            Text(
-                text = stringResource(id = R.string.settings_name_page),
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Medium,
-                fontFamily = ysDisplayFamily,
-            )
-        }
-        Column(
-            modifier = Modifier
-                .padding(horizontal = 16.dp)
-        ) {
 
             SettingSwitch(
                 itemText = stringResource(R.string.settings_text_theme),
-                checked = checkedTheme,
-                onCheckedChange = { newState ->
-                    checkedTheme = newState
+                checked = isDarkTheme,
+                onCheckedChange = { newTheme ->
+                    onChangeTheme(newTheme)
                 }
             )
 
             SettingItem(
                 itemText = stringResource(R.string.settings_text_share),
-                painter = painterResource(R.drawable.ic_settings_share)
+                painter = painterResource(R.drawable.ic_settings_share),
+                onClick = onShareClick
             )
             SettingItem(
                 itemText = stringResource(R.string.settings_text_support),
-                painter = painterResource(R.drawable.ic_settings_support)
+                painter = painterResource(R.drawable.ic_settings_support),
+                onClick = onSupportClick
             )
             SettingItem(
                 itemText = stringResource(R.string.settings_text_user_agreement),
-                painter = painterResource(R.drawable.ic_settings_arrow_forward)
+                painter = painterResource(R.drawable.ic_settings_arrow_forward),
+                onClick = onUserAgreementClick
             )
         }
     }
 }
 
-@Preview(showSystemUi = true, showBackground = true)
+@PreviewLightDark
 @Composable
 fun SettingsScreenPreview() {
-    SettingsScreen()
+    PlaylistMakerTheme {
+        SettingsScreen(
+            onBackClick = {},
+            isDarkTheme = false,
+            onChangeTheme = {},
+            onShareClick = {},
+            onSupportClick = {},
+            onUserAgreementClick = {}
+        )
+    }
 }
