@@ -24,5 +24,10 @@ val PlaylistMakerTypography = Typography(
         fontSize = 16.sp,
         fontWeight = FontWeight.Normal,
         fontFamily = ysDisplayFamily
+    ),
+    displayMedium = TextStyle(
+        fontSize = 19.sp,
+        fontWeight = FontWeight.Medium,
+        fontFamily = ysDisplayFamily,
     )
 )
