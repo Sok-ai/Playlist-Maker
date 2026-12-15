@@ -1,54 +1,68 @@
 package com.example.playlistmaker.settings.ui.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.example.playlistmaker.R
-import com.example.playlistmaker.core.ui.theme.GRAY_YP
+import com.example.playlistmaker.core.ui.theme.Dimens
+import com.example.playlistmaker.core.ui.theme.PlaylistMakerTheme
 
 @Composable
 fun SettingItem(
     modifier: Modifier = Modifier,
     itemText: String,
     painter: Painter,
-    imageDescription: String = ""
+    imageDescription: String = "",
+    onClick: () -> Unit
 ) {
     Row(
-        modifier = modifier.fillMaxWidth().padding(vertical = 21.dp),
+        modifier = modifier
+            .clickable(onClick = {
+                onClick()
+            })
+            .fillMaxWidth()
+            .padding(
+                vertical = Dimens.SettingItemVerticalPadding,
+                horizontal = Dimens.ScreenHorizontalPadding
+            ),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             modifier = Modifier.weight(1f),
             text = itemText,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Normal,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onBackground
         )
         Icon(
             painter = painter,
             contentDescription = imageDescription,
-            tint = GRAY_YP
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
 
 @Composable
-@Preview(showSystemUi = false, showBackground = true)
+@PreviewLightDark
 fun SettingItemPreview() {
-    SettingItem(
-        itemText = "Поделиться приложением",
-        painter = painterResource(R.drawable.ic_settings_share)
-    )
+    PlaylistMakerTheme {
+        SettingItem(
+            modifier = Modifier.background(MaterialTheme.colorScheme.background),
+            itemText = "Поделиться приложением",
+            painter = painterResource(R.drawable.ic_settings_share),
+            onClick = {}
+        )
+    }
 }
