@@ -14,11 +14,15 @@ val ysDisplayFamily = FontFamily(
     Font(R.font.ys_display_bold, FontWeight.Bold)
 )
 
-val Typography = Typography(
+val PlaylistMakerTypography = Typography(
     titleLarge = TextStyle(
         fontSize = 22.sp,
         fontWeight = FontWeight.Medium,
         fontFamily = ysDisplayFamily,
     ),
-
+    labelMedium = TextStyle(
+        fontSize = 16.sp,
+        fontWeight = FontWeight.Normal,
+        fontFamily = ysDisplayFamily
+    )
 )
