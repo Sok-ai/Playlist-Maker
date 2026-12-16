@@ -38,8 +38,8 @@ fun SettingsScreen(
 ) {
     Scaffold(
         modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .fillMaxSize(),
+        containerColor = MaterialTheme.colorScheme.background
     ) { paddingValues ->
         Column(
             modifier = modifier
@@ -67,7 +67,7 @@ fun SettingsScreen(
                 Text(
                     text = stringResource(id = R.string.settings_name_page),
                     color = MaterialTheme.colorScheme.onBackground,
-                    style = MaterialTheme.typography.titleLarge
+                    style = MaterialTheme.typography.titleMedium
                 )
             }
 
