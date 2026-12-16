@@ -17,8 +17,8 @@ class FavoriteViewModel(private val favoriteInteractor: FavoriteInteractor) : Vi
     private val _favoriteList = MutableLiveData<List<Song>>()
     fun observeFavoriteList(): LiveData<List<Song>> = _favoriteList
 
-    private val _navigateToLibrary = SingleLiveEvent<Song>()
-    fun observeNavigateToLibrary(): LiveData<Song> = _navigateToLibrary
+    private val _navigateToLibrary = SingleLiveEvent<Song?>()
+    fun observeNavigateToLibrary(): LiveData<Song?> = _navigateToLibrary
 
     private val _isClickAllowed = MutableLiveData(true)
     private fun observeIsClickAllowed(): LiveData<Boolean> = _isClickAllowed
@@ -45,6 +45,10 @@ class FavoriteViewModel(private val favoriteInteractor: FavoriteInteractor) : Vi
             delay(DEBOUNCE_CLICK)
             _isClickAllowed.postValue(true)
         }
+    }
+
+    fun resetNavigation() {
+        _navigateToLibrary.value = null
     }
 
     companion object {

@@ -1,13 +1,15 @@
 package com.example.playlistmaker.media.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.example.playlistmaker.R
@@ -22,7 +24,10 @@ fun FavoriteTabScreen(
     songs: List<Song>,
     onSongClick: (Song) -> Unit
 ) {
-    Column(modifier = modifier.fillMaxSize()) {
+    Column(
+        modifier = modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
         if (songs.isEmpty()) {
             Spacer(Modifier.height(106.dp))
             EmptyState(
@@ -37,10 +42,13 @@ fun FavoriteTabScreen(
 }
 
 @Composable
-@Preview(showBackground = true, name = "Empty")
+@PreviewLightDark
 fun FavoriteTabScreenEmptyPreview() {
     PlaylistMakerTheme {
-        FavoriteTabScreen(songs = listOf(), onSongClick = {})
+        FavoriteTabScreen(
+            modifier = Modifier.background(MaterialTheme.colorScheme.background),
+            songs = listOf(),
+            onSongClick = {})
     }
 }
 
