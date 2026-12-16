@@ -106,6 +106,8 @@ fun SearchScreen(
                     if (query.isNotEmpty()) {
                         IconButton(onClick = {
                             onQueryChange("")
+                            focusManager.clearFocus()
+                            keyboardController?.hide()
                         }) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_clear_input),
