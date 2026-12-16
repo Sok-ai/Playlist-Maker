@@ -1,5 +1,7 @@
 <resources>
     <string name="default_text">Empty</string>
+    <string name="btn_back_description">Назад</string>
+
 
     <!-- BottomNavigationMenu   -->
     <string name="item_search_text">Поиск</string>
