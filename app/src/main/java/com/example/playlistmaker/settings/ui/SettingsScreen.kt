@@ -1,6 +1,5 @@
 package com.example.playlistmaker.settings.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -59,7 +58,7 @@ fun SettingsScreen(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_settings_back_arrow),
-                        contentDescription = "",
+                        contentDescription = stringResource(R.string.btn_back_description),
                         tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
