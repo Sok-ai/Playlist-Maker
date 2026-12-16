@@ -4,10 +4,14 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.playlistmaker.search.domain.model.SearchResult
-import com.example.playlistmaker.search.domain.api.SearchInteractor
-import com.example.playlistmaker.search.domain.model.SearchResult.*
 import com.example.playlistmaker.core.domain.model.Song
+import com.example.playlistmaker.search.domain.api.SearchInteractor
+import com.example.playlistmaker.search.domain.model.SearchResult
+import com.example.playlistmaker.search.domain.model.SearchResult.Empty
+import com.example.playlistmaker.search.domain.model.SearchResult.Error
+import com.example.playlistmaker.search.domain.model.SearchResult.Idle
+import com.example.playlistmaker.search.domain.model.SearchResult.Loading
+import com.example.playlistmaker.search.domain.model.SearchResult.Success
 import com.example.playlistmaker.utils.SingleLiveEvent
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -25,13 +29,17 @@ class SearchViewModel(private val interactor: SearchInteractor) : ViewModel() {
     private val _isClickAllowed = MutableLiveData(true)
     fun observeDebounceClick(): LiveData<Boolean> = _isClickAllowed
 
-    private val _navigationToPlayer = SingleLiveEvent<Song>()
-    fun observeNavigationToPlayer(): LiveData<Song> = _navigationToPlayer
+    private val _navigationToPlayer = SingleLiveEvent<Song?>()
+    fun observeNavigationToPlayer(): LiveData<Song?> = _navigationToPlayer
 
     private val _stateNetwork = MutableLiveData<SearchResult>()
     fun observeStateNetwork(): LiveData<SearchResult> = _stateNetwork
 
     private var lastRequest: String? = null
+
+    fun resetNavigation() {
+        _navigationToPlayer.value = null
+    }
 
     fun addToHistory(song: Song) {
         interactor.addToHistory(song)
@@ -45,6 +53,7 @@ class SearchViewModel(private val interactor: SearchInteractor) : ViewModel() {
 
     fun clearSongsList() {
         _songsList.postValue(emptyList())
+        _stateNetwork.value = Idle
     }
 
     fun onSongHistoryClicked(song: Song) {
@@ -107,6 +116,13 @@ class SearchViewModel(private val interactor: SearchInteractor) : ViewModel() {
         }
     }
 
+    fun resetSearch() {
+        searchDebounceJob?.cancel()
+        lastRequest = null
+        _songsList.value = emptyList()
+        _stateNetwork.value = Idle
+    }
+
     private fun processResult(state: SearchResult) {
         when (state) {
             is Success -> {
@@ -123,7 +139,7 @@ class SearchViewModel(private val interactor: SearchInteractor) : ViewModel() {
                 stateSetup(Error)
             }
 
-            Loading -> {}
+            Loading, Idle -> {}
         }
     }
 
