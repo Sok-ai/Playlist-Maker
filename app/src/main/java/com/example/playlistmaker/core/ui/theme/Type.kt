@@ -15,13 +15,28 @@ val ysDisplayFamily = FontFamily(
 )
 
 val PlaylistMakerTypography = Typography(
-    titleLarge = TextStyle(
+    titleMedium = TextStyle(
         fontSize = 22.sp,
+        fontWeight = FontWeight.Medium,
+        fontFamily = ysDisplayFamily,
+    ),
+    titleSmall = TextStyle(
+        fontSize = 12.sp,
+        fontWeight = FontWeight.Normal,
+        fontFamily = ysDisplayFamily,
+    ),
+    headlineMedium = TextStyle(
+        fontSize = 14.sp,
         fontWeight = FontWeight.Medium,
         fontFamily = ysDisplayFamily,
     ),
     labelMedium = TextStyle(
         fontSize = 16.sp,
+        fontWeight = FontWeight.Normal,
+        fontFamily = ysDisplayFamily
+    ),
+    labelSmall = TextStyle(
+        fontSize = 11.sp,
         fontWeight = FontWeight.Normal,
         fontFamily = ysDisplayFamily
     ),
