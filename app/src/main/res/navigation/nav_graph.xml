@@ -6,16 +6,6 @@
     app:startDestination="@id/mediaFragment">
 
     <fragment
-        android:id="@+id/playlistFragment"
-        android:name="com.example.playlistmaker.media.ui.nested_fragments.PlaylistFragment"
-        android:label="fragment_playlist"
-        tools:layout="@layout/fragment_playlist" />
-    <fragment
-        android:id="@+id/favoriteFragment"
-        android:name="com.example.playlistmaker.media.ui.nested_fragments.FavoriteFragment"
-        android:label="fragment_favorite"
-        tools:layout="@layout/fragment_favorite" />
-    <fragment
         android:id="@+id/settingsFragment"
         android:name="com.example.playlistmaker.settings.ui.SettingsFragment"
         android:label="activity_settings"
