@@ -23,9 +23,6 @@ class SearchViewModel(private val interactor: SearchInteractor) : ViewModel() {
     private val _searchHistory = MutableLiveData(interactor.getHistory())
     fun observeHistory(): LiveData<List<Song>> = _searchHistory
 
-    private val _songsList = MutableLiveData<List<Song>>()
-    fun observeSongsList(): LiveData<List<Song>> = _songsList
-
     private val _isClickAllowed = MutableLiveData(true)
     fun observeDebounceClick(): LiveData<Boolean> = _isClickAllowed
 
@@ -116,18 +113,10 @@ class SearchViewModel(private val interactor: SearchInteractor) : ViewModel() {
         }
     }
 
-    fun resetSearch() {
-        searchDebounceJob?.cancel()
-        lastRequest = null
-        _songsList.value = emptyList()
-        _stateNetwork.value = Idle
-    }
-
     private fun processResult(state: SearchResult) {
         when (state) {
             is Success -> {
                 if (state.songs.isNotEmpty()) {
-                    _songsList.postValue(state.songs)
                     stateSetup(Success(state.songs))
                 } else {
                     stateSetup(Empty)
