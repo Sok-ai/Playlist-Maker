@@ -7,9 +7,6 @@ import android.view.ViewGroup
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
@@ -32,18 +29,16 @@ class SearchFragment : Fragment() {
         return ComposeView(requireContext()).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
+                val query by viewModel.observeQuery().observeAsState("")
                 val networkState by viewModel.observeStateNetwork()
                     .observeAsState(SearchResult.Idle)
                 val navigationToPlayer by viewModel.observeNavigationToPlayer().observeAsState()
                 val historySongList by viewModel.observeHistory().observeAsState(emptyList())
-                var query by rememberSaveable { mutableStateOf("") }
 
                 LaunchedEffect(navigationToPlayer) {
                     val song = navigationToPlayer ?: return@LaunchedEffect
 
                     viewModel.resetNavigation()
-                    viewModel.resetSearch()
-                    query = ""
 
                     findNavController().navigate(
                         R.id.action_searchFragment_to_libraryFragment,
@@ -59,7 +54,7 @@ class SearchFragment : Fragment() {
                         onHistorySongClick = { viewModel.onSongHistoryClicked(it) },
                         query = query,
                         onQueryChange = { newText ->
-                            query = newText
+                            viewModel.updateQuery(newText)
                             if (newText.isEmpty()) viewModel.clearSongsList()
                             else viewModel.requestToNetwork(newText)
                         },
