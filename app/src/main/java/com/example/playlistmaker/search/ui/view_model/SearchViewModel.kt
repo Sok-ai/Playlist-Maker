@@ -18,8 +18,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class SearchViewModel(private val interactor: SearchInteractor) : ViewModel() {
+    private val _query = MutableLiveData("")
+    fun observeQuery(): LiveData<String> = _query
     private var searchDebounceJob: Job? = null
     private var clickDebounceJob: Job? = null
+    private var searchRequestJob: Job? = null
     private val _searchHistory = MutableLiveData(interactor.getHistory())
     fun observeHistory(): LiveData<List<Song>> = _searchHistory
 
@@ -43,13 +46,21 @@ class SearchViewModel(private val interactor: SearchInteractor) : ViewModel() {
         _searchHistory.postValue(interactor.getHistory())
     }
 
+    fun updateQuery(text: String) {
+        _query.value = text
+    }
+
     fun clearHistory() {
         interactor.clearHistory()
         _searchHistory.postValue(interactor.getHistory())
     }
 
     fun clearSongsList() {
-        _songsList.postValue(emptyList())
+        searchDebounceJob?.cancel()
+        searchDebounceJob = null
+        searchRequestJob?.cancel()
+        searchRequestJob = null
+        lastRequest = null
         _stateNetwork.value = Idle
     }
 
@@ -97,13 +108,14 @@ class SearchViewModel(private val interactor: SearchInteractor) : ViewModel() {
     }
 
     private fun stateSetup(state: SearchResult) {
-        _stateNetwork.postValue(state)
+        _stateNetwork.value = state
     }
 
     fun searchSongs(input: String) {
         if (input.isNotEmpty()) {
+            searchRequestJob?.cancel()
             stateSetup(Loading)
-            viewModelScope.launch {
+            searchRequestJob = viewModelScope.launch {
                 interactor
                     .searchSongs(input)
                     .collect { result ->
