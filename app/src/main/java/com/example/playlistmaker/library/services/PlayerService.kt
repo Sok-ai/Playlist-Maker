@@ -74,7 +74,7 @@ class PlayerService : Service(), MusicPlayer {
         if (song == null) return
 
         if (mediaPlayer == null) mediaPlayer = MediaPlayer()
-
+        mediaPlayer?.reset()
         mediaPlayer?.setDataSource(song!!.previewUrl)
         mediaPlayer?.prepareAsync()
         mediaPlayer?.setVolume(0.6f, 0.6f)

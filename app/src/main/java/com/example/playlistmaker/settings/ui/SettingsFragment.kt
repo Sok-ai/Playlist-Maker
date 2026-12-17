@@ -4,43 +4,50 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import com.example.playlistmaker.App
-import com.example.playlistmaker.core.BindingFragment
-import com.example.playlistmaker.databinding.FragmentSettingsBinding
+import com.example.playlistmaker.core.ui.theme.PlaylistMakerTheme
 import com.example.playlistmaker.settings.ui.view_model.SettingsViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class SettingsFragment : BindingFragment<FragmentSettingsBinding>() {
+class SettingsFragment : Fragment() {
 
     private val viewModel: SettingsViewModel by viewModel<SettingsViewModel>()
 
-    override fun createBinding(
+    override fun onCreateView(
         inflater: LayoutInflater,
-        container: ViewGroup?
-    ): FragmentSettingsBinding = FragmentSettingsBinding.inflate(inflater, container, false)
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
+        return ComposeView(requireContext()).apply {
+            setViewCompositionStrategy(
+                ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed
+            )
+            setContent {
+                val themeSwitcher by viewModel.observeTheme().observeAsState(false)
 
-        viewModel.observeTheme().observe(viewLifecycleOwner) { isDark ->
-            binding.themeSwitcher.isChecked = isDark
-            (requireContext().applicationContext as App).switchTheme(isDark)
-        }
+                LaunchedEffect(themeSwitcher) {
+                    (requireContext().applicationContext as App).switchTheme(themeSwitcher)
+                }
 
-        binding.settingShare.setOnClickListener {
-            viewModel.openCourse()
-        }
-
-        binding.settingSupport.setOnClickListener {
-            viewModel.contactSupportToEmail()
-        }
-
-        binding.settingUserAgreement.setOnClickListener {
-            viewModel.openOffer()
-        }
-
-        binding.themeSwitcher.setOnCheckedChangeListener { _, checked ->
-            viewModel.changeThemeApp(checked)
+                PlaylistMakerTheme(darkTheme = themeSwitcher) {
+                    SettingsScreen(
+                        onBackClick = { findNavController().navigateUp() },
+                        isDarkTheme = themeSwitcher,
+                        onChangeTheme = { viewModel.changeThemeApp(it) },
+                        onShareClick = { viewModel.openCourse() },
+                        onSupportClick = { viewModel.contactSupportToEmail() },
+                        onUserAgreementClick = { viewModel.openOffer() },
+                    )
+                }
+            }
         }
     }
 }
